@@ -1,26 +1,33 @@
 ---
-title: "Self-evaluation"
+title: "Self-Evaluation"
 date: 2026-11-29
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-## Internship review
+Throughout my 12-week internship at **Amazon Web Services Viet Nam (First Cloud AI Journey — Workforce Bootcamp)** from **September 21, 2026** to **December 21, 2026**, I had the opportunity to apply university foundations to real cloud engineering workflows.  
+I completed all 16 *Explore AWS Services* labs and led the **ProShop v2 on AWS** capstone project (live deployment with EC2, IAM Role, SSM Session Manager, S3, SES, MongoDB Atlas, and AWS Budgets), strengthening my skills in cloud architecture, AWS SDK v3 integration, layered troubleshooting, technical writing, and team coordination.
 
-Over the 12-week internship (Sep 21 – Dec 21, 2026), I completed all 16 core *Explore AWS Services* labs and served as team leader for the five-member **ProShop v2 on AWS** project. The team completed AWS SDK v3 (S3, SES) integration, deployed the storefront live on Amazon EC2, verified all E2E flows, and is now preparing for final defense and handover.
+To evaluate my internship objectively, here is my self-assessment across the 12 core criteria:
 
-### Strengths demonstrated
+| No. | Criteria | Description | Good | Fair | Average |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Professional Knowledge & Skills** | Understanding of AWS services, practical application in ProShop v2, work quality | ✅ | ☐ | ☐ |
+| 2 | **Learning Ability** | Absorbing new cloud concepts quickly through docs and hands-on labs | ✅ | ☐ | ☐ |
+| 3 | **Proactiveness** | Independently debugging issues (SES Sandbox, React build OOM, S3/SSM policies) | ✅ | ☐ | ☐ |
+| 4 | **Sense of Responsibility** | Delivering project milestones, E2E verification, and Workshop docs on schedule | ✅ | ☐ | ☐ |
+| 5 | **Discipline** | Following security practices, Free Tier cost control, and team schedules | ☐ | ✅ | ☐ |
+| 6 | **Openness to Feedback** | Accepting reviews to refine architecture diagrams, docs, and deployment | ✅ | ☐ | ☐ |
+| 7 | **Communication** | Explaining technical ideas, coordinating tasks, and writing community blogs | ☐ | ✅ | ☐ |
+| 8 | **Teamwork** | Collaborating smoothly across Frontend, Backend, and AWS integration | ✅ | ☐ | ☐ |
+| 9 | **Professional Conduct** | Respecting mentors, teammates, and community standards | ✅ | ☐ | ☐ |
+| 10 | **Problem-Solving Mindset** | Isolating failures by layer (network, SG, IAM, application, DB) | ✅ | ☐ | ☐ |
+| 11 | **Contribution to Project** | Leading architecture, S3/SES SDK integration, live EC2 deploy, and 3 tech blogs | ✅ | ☐ | ☐ |
+| 12 | **Overall** | Overall assessment of the 12-week internship | ✅ | ☐ | ☐ |
 
-- Prepared for technical exercises by reviewing AWS documentation.
-- Applied account-security practices including Root MFA, least-privilege IAM, and avoiding access-key exposure.
-- Coordinated cloud infrastructure and application integration across the group.
-- Used a layered troubleshooting approach: network routes and NACLs, security groups, IAM permissions, then service and operating-system configuration.
+### Areas for Improvement
 
-### Skills developed
-
-Cloud architecture, VPC networking, AWS identity and security, deployment planning, E2E test planning, technical documentation, teamwork, and technical presentation.
-
-### Next steps
-
-Continue preparing for AWS Certified Solutions Architect – Associate (SAA-C03) and apply cloud and software engineering skills to the graduation project.
+- **Time management:** Pace documentation and E2E testing evenly alongside coding rather than compressing them near deadlines.
+- **Technical presentation:** Practice explaining architecture trade-offs (Free Tier vs. Multi-AZ production, IAM, FinOps) even more concisely during Q&A.
+- **Automation & next goals:** Deepen skills in Infrastructure as Code (Terraform / AWS CDK), CI/CD, HTTPS/CloudFront, and prepare for **AWS Certified Solutions Architect – Associate (SAA-C03)**.
