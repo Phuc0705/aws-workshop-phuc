@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Connect MongoDB Atlas"
 date: 2026-11-29
 weight: 8

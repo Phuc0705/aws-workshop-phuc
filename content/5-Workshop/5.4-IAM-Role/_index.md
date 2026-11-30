@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Create the EC2 IAM role"
 date: 2026-11-29
 weight: 4
@@ -32,7 +32,7 @@ pre: " <b> 5.4. </b> "
 }
 ```
 
-4. Name the role `ProShop-EC2-Role`. Attach it to the EC2 instance when launching it, or through **Actions â†’ Security â†’ Modify IAM role**.
+4. Name the role `ProShop-EC2-Role`. Attach it to the EC2 instance when launching it, or through **Actions → Security → Modify IAM role**.
 
 Do not create or store long-lived AWS access keys for the application. Review the resource ARNs and keep permissions limited to the required bucket and sender identity.
 

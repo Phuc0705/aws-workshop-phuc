@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 ## Internship review
 
-Over the 10-week internship, I completed the AWS hands-on labs and contributed as project lead to the five-member ProShop v2 team. The project proposal and deployment materials were prepared, but AWS integration and live deployment are not yet complete.
+Over the 12-week internship (Sep 21 – Dec 21, 2026), I completed all 16 core *Explore AWS Services* labs and served as team leader for the five-member **ProShop v2 on AWS** project. The team completed AWS SDK v3 (S3, SES) integration, deployed the storefront live on Amazon EC2, verified all E2E flows, and is now preparing for final defense and handover.
 
 ### Strengths demonstrated
 

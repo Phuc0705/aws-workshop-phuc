@@ -22,7 +22,7 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 free -h
 ```
 
-Cài Node.js 18 từ package source được chấp thuận và kiểm tra `node --version` hiển thị v18. Lấy mã nguồn ProShop từ repository ứng dụng; chạy lệnh trong đúng thư mục tương ứng:
+Cài Node.js 20 LTS từ NodeSource và kiểm tra `node --version` hiển thị v20. Lấy mã nguồn ProShop từ repository GitHub (`Phuc0705/ProShop-v2`); chạy lệnh cài đặt và build:
 
 ```bash
 cd <proshop-repo>/frontend

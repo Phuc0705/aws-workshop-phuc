@@ -8,7 +8,7 @@ pre: " <b> 5.9. </b> "
 
 ## Checklist E2E
 
-Chạy các kiểm tra này trên URL đã triển khai và ghi nhận kết quả thực tế; không xem ảnh localhost được cung cấp là bằng chứng website đang chạy trên AWS.
+Chạy các bước kiểm thử dưới đây trực tiếp trên Public IP của EC2 (`http://56.10.69.119`) và ghi nhận kết quả thực tế:
 
 1. Đăng nhập, tải lại trang và xác nhận phiên đăng nhập vẫn còn.
 2. Mở trang sản phẩm, thêm vào giỏ hàng và gửi đơn kiểm thử.

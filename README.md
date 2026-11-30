@@ -25,7 +25,7 @@ $hugo = "$env:LOCALAPPDATA\Microsoft\WinGet\Links\hugo.exe"
 
 ## Nội dung
 
-- `content/1-Worklog/`: nhật ký 10 tuần.
+- `content/1-Worklog/`: nhật ký 12 tuần (21/09 – 21/12/2026).
 - `content/2-Proposal/`: đề xuất dự án ProShop v2.
 - `content/3-BlogsPosted/`: đang chờ nguồn tiêu đề và URL bài viết thực tế.
 - `content/4-EventParticipated/`: hai sự kiện được ghi trong báo cáo.

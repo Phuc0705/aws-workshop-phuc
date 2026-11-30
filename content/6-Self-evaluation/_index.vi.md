@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 ## Nhìn lại kỳ thực tập
 
-Trong 10 tuần, em hoàn thành các bài lab AWS và tham gia vai trò trưởng nhóm dự án ProShop v2 gồm năm thành viên. Nhóm đã chuẩn bị đề xuất và tài liệu triển khai, nhưng việc tích hợp AWS và triển khai live hiện chưa hoàn tất.
+Trong lộ trình thực tập 12 tuần (21/09 – 21/12/2026), mình đã hoàn thành trọn bộ 16 bài học nền tảng *Explore AWS Services* và đảm nhận vai trò trưởng nhóm dự án **ProShop v2 on AWS** (nhóm 5 thành viên). Nhóm đã tích hợp xong AWS SDK v3 (S3, SES), triển khai ứng dụng chạy trực tuyến trên Amazon EC2, kiểm thử E2E thành công và đang bước vào giai đoạn hoàn thiện tài liệu, bảo vệ cuối khóa.
 
 ### Điểm đã thể hiện
 

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Prerequisites"
 date: 2026-11-29
 weight: 2

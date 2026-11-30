@@ -1,4 +1,4 @@
-﻿---
+---
 title: "End-to-end tests and troubleshooting"
 date: 2026-11-29
 weight: 9

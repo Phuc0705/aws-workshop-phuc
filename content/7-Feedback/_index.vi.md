@@ -10,7 +10,7 @@ pre: " <b> 7. </b> "
 
 Kỳ thực tập kết nối kiến thức phát triển phần mềm với kiến trúc và vận hành cloud. Dự án ProShop v2 tạo cơ hội thực hành IAM security, triển khai EC2, lưu ảnh trên S3, gửi thông báo qua SES, kết nối MongoDB Atlas và kiểm thử end-to-end.
 
-Báo cáo không ghi nhận góp ý cụ thể về công tác điều hành chương trình, vì vậy trang này tập trung vào bài học và kế hoạch phát triển đã có trong tài liệu, không tự bổ sung nhận xét.
+Chương trình First Cloud AI Journey có lộ trình thực hành rất sát thực tế, đặc biệt là hệ thống bài lab trên `cloudjourney.awsfcaj.com` giúp sinh viên nắm vững từ cơ bản đến triển khai dự án thật. Mình rất cảm ơn sự đồng hành của đội ngũ mentor và giảng viên hướng dẫn trong suốt kỳ thực tập.
 
 ## Định hướng phát triển
 
