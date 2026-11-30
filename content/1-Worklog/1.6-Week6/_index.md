@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-### Week 6 Objectives (Oct 26 – Nov 1, 2026)
+**Period:** Oct 26 – Nov 1, 2026  
+**Topics (Explore AWS Services):** Amazon EC2 Auto Scaling, Amazon CloudWatch
 
-Practice managed database services on AWS—**Amazon RDS**, **Amazon DynamoDB**, and **AWS Backup**—and evaluate the optimal data tier for our MERN Stack capstone project.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Database Labs) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Create a database on Amazon RDS** | Provisioned RDS in private subnets with DB Subnet Groups, EC2-only Security Groups, and studied Multi-AZ failover and Read Replicas. |
-| 2 | **Amazon DynamoDB & SQL vs. NoSQL Trade-offs** | Explored serverless NoSQL design (Partition/Sort Keys) and compared relational schemas with document databases (MongoDB). |
-| 3 | **AWS Backup** | Configured automated Backup Plans and retention policies for EBS and RDS to meet RPO/RTO targets. |
+| **Mon** | Started **Automate Application Scaling with Amazon EC2 Auto Scaling**: baked an AMI and created a Launch Template. | Learned how Launch Templates keep scaled-out instances consistent. |
+| **Tue** | Built a 2-AZ Auto Scaling Group (Min 1, Max 2) with a 50% CPU Target Tracking policy and ran a `stress` test. | Watched ASG automatically launch a second instance under load and scale back down afterward. |
+| **Wed** | Completed **Create System Monitor with Amazon CloudWatch**: built a metric dashboard for CPU, Network, and Disk I/O. | Noted that memory metrics require installing the CloudWatch Agent. |
+| **Thu** | Paired a **CloudWatch Alarm** with **Amazon SNS** to email alerts when CPU exceeded 70% for 5 minutes. | Verified SNS email delivery during load testing. |
+| **Fri** | Cleaned up the ASG, Launch Template, and test alarms. | Documented how stateless design enables scaling. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Because ProShop v2 relies on **Mongoose/MongoDB** embedded documents (`reviews`, `orderItems`, `shippingAddress`), we selected **MongoDB Atlas M0 on AWS Singapore (`ap-southeast-1`)** with TLS/SRV and `/32` EC2 IP allowlisting at \$0.00/month.
+Watching Auto Scaling spin up a new server under CPU load made it obvious why product images must live in S3 instead of local EC2 disk.

@@ -6,13 +6,19 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-### Week 9 Objectives (Nov 16 – Nov 22, 2026)
+**Period:** Nov 16 – Nov 22, 2026  
+**Topics:** ProShop v2 — AWS SDK v3 (S3/SES) Integration, Storefront & Data
 
-Kick off the 5-member capstone project **ProShop v2 — E-Commerce Platform on AWS**: assign team roles, finalize the system architecture & ERD diagrams, integrate **AWS SDK for JavaScript v3** (S3 & SES) into the Express backend, and polish the **ProShop Cloud** storefront.
+### Weekly Tasks
 
-### Completed Tasks
+| Day | Activity | Notes / Outcome |
+| --- | --- | --- |
+| **Mon** | Installed `@aws-sdk/client-s3` and `@aws-sdk/client-ses`; rewrote `backend/routes/uploadRoutes.js` to use `multer.memoryStorage()` and `PutObjectCommand`. | Configured clients to inherit EC2 IAM Role credentials automatically. |
+| **Tue** | Built `backend/utils/sendOrderEmail.js` with a Vietnamese HTML invoice template and hooked it into `orderController.js` inside an isolated `try/catch`. | Ensures email failures never abort order creation. |
+| **Wed** | Added `COOKIE_SECURE` in `generateToken.js` for HTTP demos, enabled Test Pay Order for PayPal sandbox testing, and added null checks in `authMiddleware.js`. | Resolved session and checkout blockers locally. |
+| **Thu** | Seeded 30 tech products, fixed uneven product card heights with CSS `object-fit: cover`, and localized navigation/headers. | Verified clean `npm run build --prefix frontend`. |
+| **Fri** | Verified `.env` is ignored in `.gitignore` and pushed the codebase to GitHub `Phuc0705/ProShop-v2`. | Ready for live EC2 deployment in Week 10. |
 
-- **Architecture & Team Coordination:** Finalized the 3-tier `ap-southeast-1` architecture, ERD (`users`, `products`, `orders`), and 5-member role breakdown.
-- **Amazon S3 Integration (`backend/routes/uploadRoutes.js`):** Installed `@aws-sdk/client-s3`, migrated from `multer.diskStorage` to `multer.memoryStorage()` + `PutObjectCommand` using the EC2 IAM Role credential chain.
-- **Amazon SES Integration (`backend/utils/sendOrderEmail.js` & `orderController.js`):** Installed `@aws-sdk/client-ses`, crafted an HTML order confirmation email template, and wrapped delivery in isolated `try/catch` handling.
-- **Security & Storefront Polish:** Added `COOKIE_SECURE` in `backend/utils/generateToken.js`, enabled Test Pay Order for sandbox demos, curated 30 tech products, and pushed the clean repository (with `.env` excluded in `.gitignore`) to GitHub `Phuc0705/ProShop-v2`.
+### Reflection
+
+Fixing UI alignment, JWT cookie flags, and sandbox payment issues locally saved hours of debugging once we moved to EC2.

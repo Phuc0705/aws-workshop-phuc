@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-### Week 8 Objectives (Nov 9 – Nov 15, 2026)
+**Period:** Nov 9 – Nov 15, 2026  
+**Topics:** Review of Explore AWS Services, Amazon SES / MongoDB Atlas Prep & Capstone Kickoff
 
-Explore modern cloud architectures (Serverless, Containers, Generative AI on AWS) and attend the **on-site session at the AWS Vietnam Office (Floor 26, Bitexco Financial Tower, Nov 11, 2026)** to finalize our capstone architecture with mentors.
+### Weekly Tasks
 
-### Completed Labs & Activities
-
-| # | Learning Topic & Activity | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Serverless & Containers (AWS Lambda, Amazon ECS)** | Studied event-driven compute with AWS Lambda and containerized deployments on Amazon ECS. |
-| 2 | **Generative AI on AWS (Amazon Bedrock)** | Explored managed Foundation Models on Amazon Bedrock and potential e-commerce AI features (smart product recommendations). |
-| 3 | **On-site Session at AWS Vietnam Office (Nov 11, 2026)** | Attended technical mentoring at Bitexco Floor 26; validated the ProShop v2 architecture (IAM Role instead of static keys, SES Sandbox demo workflow, SSM Session Manager). |
+| **Mon** | Reviewed all 16 completed **Explore AWS Services** labs and compiled a quick troubleshooting checklist (IAM Role, S3 policies, Security Groups). | Consolidated core skills ahead of project implementation. |
+| **Tue** | Researched **Amazon SES** (Sandbox vs. Production access, SNS bounce notifications) along with an overview of Lambda and ECS. | Prepared for SES Sandbox rules early so demo testing would not be blocked. |
+| **Wed** | Met with the 5-member team to lock down the capstone topic **ProShop v2 on AWS** (MERN Stack) and split responsibilities across 5 roles. | Agreed on a Free Tier-friendly scope (In-Scope vs. Out-of-Scope). |
+| **Thu** | Studied **AWS SDK for JavaScript v3** (`@aws-sdk/client-s3`, `@aws-sdk/client-ses`) and MongoDB Atlas M0 (`ap-southeast-1`) TLS/SRV setup. | Initialized GitHub workflow with `.env` ignored in `.gitignore`. |
+| **Fri** | Drafted the system architecture diagram (single `t3.micro` EC2 + IAM Role + S3 + SES + MongoDB Atlas) and database ERD. | Ready to start backend/frontend integration in Week 9. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Mentor feedback locked down a crisp **In-Scope / Out-of-Scope** boundary aligned with the **AWS Well-Architected Framework**, setting the team up for smooth execution in Weeks 9–10.
+Clearly separating what we deploy live in Free Tier from future production enhancements kept the team focused and on budget.

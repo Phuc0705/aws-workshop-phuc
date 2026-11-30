@@ -6,19 +6,19 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-### Week 2 Objectives (Sep 28 – Oct 4, 2026)
+**Period:** Sep 28 – Oct 4, 2026  
+**Topics (Explore AWS Services):** AWS IAM, IAM Role, AWS Cloud9
 
-Master identity and access management with **Least Privilege** on **AWS IAM**, grant keyless permissions to applications via **IAM Roles**, explore **AWS Cloud9**, and attend the **Fireside Chat with Dr. Werner Vogels (Oct 2, 2026)**.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Events) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Access Management with AWS IAM** | Created IAM Users, Groups, Least-Privilege Policies, and account Password Policies to eliminate daily Root user usage. |
-| 2 | **Grant application permissions through IAM Role (AWS IAM)** | Attached an IAM Instance Profile to EC2 so applications call AWS APIs via temporary STS credentials without hardcoding static access keys. |
-| 3 | **Use the Cloud IDE in the browser with AWS Cloud9** | Explored browser-based cloud development, Git workflows, and direct AWS CLI interaction from a managed environment. |
-| 4 | **Fireside Chat with Dr. Werner Vogels (Oct 2, 2026)** | Attended the session with Amazon's CTO covering resilient distributed systems, operational excellence, and practical Generative AI adoption. |
+| **Mon** | Completed **Access Management with AWS IAM**: created daily IAM Users, Groups, MFA, and account Password Policy. | Stopped using the Root account for routine lab work. |
+| **Tue** | Studied IAM JSON Policy syntax (`Effect`, `Action`, `Resource`) and wrote a read-only S3 policy. | Understood Least Privilege in practice. |
+| **Wed** | Completed **Grant application permissions through IAM Role**: attached an IAM Instance Profile to EC2 so apps authenticate via temporary STS credentials. | Eliminates storing static `AWS_ACCESS_KEY_ID` inside `.env` or codebases. |
+| **Thu** | Completed **Use the Cloud IDE in the browser with AWS Cloud9**: explored browser-based development and cleaned up the environment afterward. | Saw how quickly a managed IDE spins up; deleted test environment to preserve Free Tier hours. |
+| **Fri** | Attended the online **Fireside Chat with Dr. Werner Vogels (Oct 2, 2026)** and noted takeaways on resilient architecture. | Great real-world perspective on operating cloud systems. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- The **IAM Role** pattern was applied directly to `ProShop-EC2-Role` on our production EC2 server, ensuring zero hardcoded AWS credentials in `.env` or GitHub.
+Learning **IAM Roles** changed how I plan to authenticate our capstone backend—no static keys on the server at all.

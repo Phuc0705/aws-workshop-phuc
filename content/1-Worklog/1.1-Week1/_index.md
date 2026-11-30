@@ -6,19 +6,19 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-### Week 1 Objectives (Sep 21 – Sep 27, 2026)
+**Period:** Sep 21 – Sep 27, 2026  
+**Topics (Explore AWS Services):** Create new AWS Account, AWS Budgets, AWS Support
 
-Onboard to the First Cloud AI Journey (FCAJ) program and complete the foundational onboarding modules of **Explore AWS Services**: secure AWS account creation, cost control with AWS Budgets, and AWS Support workflows.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Create new AWS Account** & Root MFA | Provisioned an AWS Free Tier account, enabled MFA on the Root user, and standardized on the `ap-southeast-1` (Singapore) Region. |
-| 2 | **Manage usage costs on AWS with AWS Budgets** | Configured a **Zero-Spend Budget** (\$1.00 alert threshold) with email notifications to prevent unexpected lab charges. |
-| 3 | **Request support with AWS Support** | Reviewed AWS Support plans (Basic, Developer, Business, Enterprise) and practiced the workflow for opening billing, account, and quota support cases. |
+| **Mon** | Reviewed FCAJ onboarding guidelines and explored `cloudjourney.awsfcaj.com/1-explore/`. | Mapped out all 16 core labs in the *Explore AWS Services* track. |
+| **Tue** | Completed **Create new AWS Account**: signed up for AWS Free Tier, set `ap-southeast-1` (Singapore) as default Region, and enabled Root MFA. | Account active and secured with Google Authenticator MFA. |
+| **Wed** | Completed **Manage usage costs on AWS with AWS Budgets**: created a Zero-Spend Budget (\$1.00 alert threshold) with email notifications. | Verified alert email; noted that Budgets alerts by email and does not automatically stop resources. |
+| **Thu** | Completed **Request support with AWS Support**: compared Basic, Developer, Business, and Enterprise plans and walked through Support Case creation. | Learned where to request service quota increases or billing support. |
+| **Fri** | Summarized Free Tier limits (750 hrs EC2, 5 GB S3, 30 GB EBS) and wrote Week 1 notes. | Completed the first 3 onboarding labs cleanly. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Always enable **Root MFA** and configure **AWS Budgets** before launching any compute or storage resources.
-- Understanding AWS Support workflows prepares the team for real-world operational requests such as moving Amazon SES out of Sandbox mode.
+Setting up Root MFA and AWS Budgets on day one gave me peace of mind before creating any actual cloud resources.

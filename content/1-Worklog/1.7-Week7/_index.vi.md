@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-### Mục tiêu tuần 7 (02/11 – 08/11/2026)
+**Thời gian:** 02/11/2026 – 08/11/2026  
+**Nội dung học (Explore AWS Services):** Amazon Route 53 (Hybrid DNS), Highly Available Web Application Workshop
 
-Hoàn thành nhóm bài học tính sẵn sàng cao và giám sát hệ thống trong **Explore AWS Services**: **Amazon EC2 Auto Scaling**, **Highly Available Web Application Workshop (ALB)**, **Amazon CloudWatch** và **Amazon SNS**.
+### Công việc thực hiện trong tuần
 
-### Các bài học & thực hành đã hoàn thành
-
-| STT | Nội dung học tập (Explore AWS Services & Giám sát) | Kết quả đạt được |
+| Ngày | Công việc đã làm | Ghi chú / Kết quả |
 | --- | --- | --- |
-| 1 | **Automate Application Scaling with Amazon EC2 Auto Scaling** | Tạo Launch Template, thiết lập Auto Scaling Group (Min/Desired/Max) và Target Tracking Scaling Policy theo CPU Utilization. |
-| 2 | **Highly Available Web Application Workshop** | Triển khai kiến trúc web đa vùng sẵn sàng (Multi-AZ) với **Application Load Balancer (ALB)**, Target Group, Health Check HTTP 200 và tự phục hồi khi một EC2 gặp sự cố. |
-| 3 | **Create System Monitor with Amazon CloudWatch** & **Amazon SNS** | Theo dõi chỉ số CPU/Memory/Network trên CloudWatch Dashboard, tạo CloudWatch Alarm kết hợp **Amazon SNS** gửi cảnh báo email khi vượt ngưỡng. |
+| **Thứ 2** | Thực hành bài **Set up an integrated hybrid DNS system between Local and Amazon VPC environments with Amazon Route 53**: tìm hiểu Public/Private Hosted Zones và bản ghi A, CNAME, Alias. | Nắm được cách Route 53 Resolver Inbound/Outbound Endpoints chuyển tiếp truy vấn DNS giữa mạng nội bộ doanh nghiệp và AWS VPC. |
+| **Thứ 3** | Đọc kỹ phần cấu hình Forwarding Rule trên Route 53 và thử kiểm tra phân giải tên miền nội bộ trong VPC bằng `dig` / `nslookup`. | Hiểu rõ cách doanh nghiệp giữ nguyên hệ thống DNS cũ ở văn phòng khi chuyển một phần dịch vụ lên AWS. |
+| **Thứ 4** | Bắt đầu bài tổng hợp cuối cùng của mục 1: **Highly Available Web Application Workshop** — dựng VPC 2 AZ, Application Load Balancer (ALB), Target Group và Health Check. | Ban đầu Target bị báo `Unhealthy` do đường dẫn health check trả về `404` và Security Group chưa cho ALB gọi vào EC2; sửa lại thành `/health` trả `200 OK` thì chuyển sang `Healthy`. |
+| **Thứ 5** | Nối hoàn chỉnh luồng ALB → Auto Scaling Group → RDS/S3, thử tắt cưỡng bức 1 máy EC2 xem trang web có bị gián đoạn không. | Hệ thống vẫn truy cập bình thường nhờ máy còn lại ở AZ kia gánh tải, đồng thời ASG tự tạo máy mới thay thế. |
+| **Thứ 6** | Dọn sạch toàn bộ tài nguyên của bài Highly Available Workshop (ALB, ASG, RDS, Route 53 Endpoint) để tránh phát sinh phí và đánh dấu hoàn thành **16/16 bài của Explore AWS Services**. | Kiểm tra lại Billing vẫn ổn định, sẵn sàng chuyển sang chuẩn bị dự án nhóm. |
 
-### Bài học rút ra cho dự án ProShop v2
+### Nhận xét cá nhân
 
-- Dù phiên bản ProShop v2 Free Tier hiện triển khai trên 1 EC2 `t3.micro`, kiến thức **ALB + Auto Scaling + CloudWatch** giúp nhóm thiết kế sẵn ứng dụng theo hướng **Stateless** (tách ảnh lên S3, dữ liệu lên MongoDB Atlas) để dễ dàng mở rộng Multi-AZ ở giai đoạn tiếp theo.
+Bài **Highly Available Web Application Workshop** ghép gần như tất cả kiến thức từ tuần 1 đến tuần 6 lại với nhau. Sửa xong lỗi `Unhealthy` trên Target Group giúp mình có thêm kinh nghiệm gỡ lỗi thực tế khi làm việc với Load Balancer.

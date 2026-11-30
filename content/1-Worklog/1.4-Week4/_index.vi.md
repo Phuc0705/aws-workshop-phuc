@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-### Mục tiêu tuần 4 (12/10 – 18/10/2026)
+**Thời gian:** 12/10/2026 – 18/10/2026  
+**Nội dung học (Explore AWS Services):** AWS CLI trên EC2, Amazon Lightsail, SSM Session Manager
 
-Thiết kế hạ tầng mạng đám mây với **Amazon VPC**, thực hành hệ thống phân giải tên miền lai (Hybrid DNS) bằng **Amazon Route 53**, giám sát lưu lượng bằng **VPC Flow Logs** và kết nối mạng riêng qua **Site-to-Site VPN**.
+### Công việc thực hiện trong tuần
 
-### Các bài học & thực hành đã hoàn thành
-
-| STT | Nội dung học tập (Explore AWS Services & Lab mạng) | Kết quả đạt được |
+| Ngày | Công việc đã làm | Ghi chú / Kết quả |
 | --- | --- | --- |
-| 1 | **Deploy network infrastructure with Amazon VPC** | Thiết kế dải mạng CIDR (`10.0.0.0/16`), phân chia Public/Private Subnet, gắn Internet Gateway (IGW), cấu hình Route Table, NAT Gateway và phân biệt Security Group (stateful) với Network ACL (stateless). |
-| 2 | **Set up an integrated hybrid DNS system between Local and Amazon VPC environments with Amazon Route 53** | Tìm hiểu Route 53 Hosted Zones (Public/Private), Route 53 Resolver Inbound/Outbound Endpoints để phân giải tên miền hai chiều giữa môi trường on-premises và AWS VPC. |
-| 3 | **VPC Flow Logs & Site-to-Site VPN** | Bật VPC Flow Logs để kiểm tra gói tin `ACCEPT`/`REJECT` khi gỡ lỗi kết nối mạng; tìm hiểu kiến trúc kết nối VPN mã hóa giữa văn phòng và VPC. |
+| **Thứ 2** | Thực hành bài **Using AWS CLI on Amazon EC2 (Windows/Ubuntu)**: cài AWS CLI v2 trên Ubuntu EC2 và Windows cá nhân. | Chạy thử `aws sts get-caller-identity`, `aws ec2 describe-instances`, `aws s3 ls` để kiểm tra quyền của IAM Role gắn trên EC2. |
+| **Thứ 3** | Thực hành thao tác đẩy/tải file bằng `aws s3 cp` và `aws s3 sync` từ EC2 sang S3 qua dòng lệnh. | Thấy dùng CLI nhanh hơn bấm tay trên Console rất nhiều khi cần đồng bộ nhiều file cùng lúc. |
+| **Thứ 4** | Thực hành bài **Optimize compute costs with Amazon Lightsail**: tìm hiểu cách tạo máy ảo Lightsail trọn gói (compute + disk + băng thông cố định theo tháng). | So sánh giữa Lightsail (đơn giản, giá cố định) và EC2 (tùy biến sâu VPC, IAM Role, Security Group). |
+| **Thứ 5** | Tìm hiểu và thực hành **AWS Systems Manager Session Manager**: gắn policy `AmazonSSMManagedInstanceCore` vào Role để mở terminal trên trình duyệt, đóng luôn cổng SSH 22. | Lần đầu mở không thấy EC2 hiện ra vì quên gắn Role, gắn xong đợi 1–2 phút thì kết nối ngon lành không cần file `.pem`. |
+| **Thứ 6** | Tổng kết phần Compute & CLI, dọn sạch các máy ảo lab (cả EC2 và Lightsail). | Chốt phương án sau này làm dự án nhóm sẽ dùng EC2 + SSM Session Manager thay vì chia sẻ file `.pem` qua nhóm chat. |
 
-### Bài học rút ra cho dự án ProShop v2
+### Nhận xét cá nhân
 
-- Giúp cấu hình chính xác **VPC, Public Subnet, Route Table và Security Group** (chỉ mở cổng `80`/`443` cho Nginx) và chẩn đoán nhanh lỗi mạng khi kết nối từ EC2 ra MongoDB Atlas.
+Cả bài **AWS CLI** lẫn **SSM Session Manager** đều rất thực tế. Trước đây mỗi lần đổi máy là hay làm mất file `.pem`, giờ biết dùng Session Manager thì chỉ cần có tài khoản IAM là vào thẳng terminal EC2 trên trình duyệt.

@@ -6,17 +6,22 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-## 10-Week Internship Worklog (First Cloud AI Journey)
+## 12-Week Internship Worklog (Sep 21 – Dec 21, 2026)
 
-The internship ran from **September 21 to November 29, 2026** (10 weeks), following the complete **Explore AWS Services** curriculum (`cloudjourney.awsfcaj.com/1-explore/`) alongside advanced infrastructure labs. The first eight weeks covered all 16 core AWS service labs and community events; the final two weeks focused on designing, integrating, deploying live, and validating the 5-member team capstone project **ProShop v2 on AWS**.
+My 12-week schedule in the **First Cloud AI Journey (FCAJ)** program is organized into three phases:
+- **Weeks 1 – 8:** Complete all 16 hands-on modules in **Explore AWS Services** (`cloudjourney.awsfcaj.com/1-explore/`) and prepare the capstone architecture.
+- **Weeks 9 – 10:** Integrate AWS SDK v3, deploy live on AWS, and verify **ProShop v2 on AWS** end-to-end.
+- **Weeks 11 – 12 *(Planned Schedule)*:** Monitor live operations, finalize demo video & documentation, present the capstone defense, and clean up AWS resources.
 
-1. [Week 1 — Create AWS Account, Root MFA, AWS Support & AWS Budgets](1.1-week1/)
-2. [Week 2 — AWS IAM, IAM Role, AWS Cloud9 & Fireside Chat with Dr. Werner Vogels](1.2-week2/)
-3. [Week 3 — Amazon EC2, AWS CLI, Amazon Lightsail & SSM Session Manager](1.3-week3/)
-4. [Week 4 — Amazon VPC, Hybrid DNS with Amazon Route 53, VPC Flow Logs & Site-to-Site VPN](1.4-week4/)
-5. [Week 5 — Static Website Hosting on Amazon S3, Bucket Policy/CORS & Amazon EFS](1.5-week5/)
-6. [Week 6 — Amazon RDS, Amazon DynamoDB, AWS Backup & MongoDB Atlas](1.6-week6/)
-7. [Week 7 — EC2 Auto Scaling, Highly Available Web App Workshop (ALB), CloudWatch & SNS](1.7-week7/)
-8. [Week 8 — Serverless (Lambda), Containers (ECS), Bedrock & AWS Vietnam On-site Session](1.8-week8/)
-9. [Week 9 — ProShop v2 Capstone: Architecture, AWS SDK v3 (S3/SES) Integration & Codebase Delivery](1.9-week9/)
-10. [Week 10 — Live EC2 Deployment, 30/30 S3 Image Migration, E2E Verification & Handover](1.10-week10/)
+1. [Week 1 (Sep 21 – Sep 27) — AWS Account Setup, AWS Budgets & AWS Support](1.1-week1/)
+2. [Week 2 (Sep 28 – Oct 4) — AWS IAM, IAM Roles & AWS Cloud9](1.2-week2/)
+3. [Week 3 (Oct 5 – Oct 11) — Amazon VPC & Deploying Apps on Amazon EC2](1.3-week3/)
+4. [Week 4 (Oct 12 – Oct 18) — AWS CLI on EC2, Amazon Lightsail & SSM Session Manager](1.4-week4/)
+5. [Week 5 (Oct 19 – Oct 25) — S3 Static Website Hosting & Amazon RDS](1.5-week5/)
+6. [Week 6 (Oct 26 – Nov 1) — Amazon EC2 Auto Scaling & Amazon CloudWatch](1.6-week6/)
+7. [Week 7 (Nov 2 – Nov 8) — Hybrid DNS with Route 53 & Highly Available Web App Workshop](1.7-week7/)
+8. [Week 8 (Nov 9 – Nov 15) — Review, SES/MongoDB Atlas Prep & Capstone Kickoff](1.8-week8/)
+9. [Week 9 (Nov 16 – Nov 22) — ProShop v2: AWS SDK v3 (S3/SES) Integration & Storefront](1.9-week9/)
+10. [Week 10 (Nov 23 – Nov 29) — Live EC2 Deployment, 30/30 S3 Migration & E2E Testing](1.10-week10/)
+11. [Week 11 (Nov 30 – Dec 6) — [Planned] Workshop Polish, Demo Video & Monitoring](1.11-week11/)
+12. [Week 12 (Dec 7 – Dec 21) — [Planned] Rehearsal, Final Defense & Resource Cleanup](1.12-week12/)

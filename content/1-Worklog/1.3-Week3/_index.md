@@ -6,19 +6,19 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-### Week 3 Objectives (Oct 5 – Oct 11, 2026)
+**Period:** Oct 5 – Oct 11, 2026  
+**Topics (Explore AWS Services):** Amazon VPC, Amazon EC2
 
-Master virtual compute on **Amazon EC2**, practice command-line operations with **AWS CLI**, evaluate cost-optimized hosting with **Amazon Lightsail**, and manage instances securely via **AWS Systems Manager Session Manager**.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Labs) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Getting Started and Deploying Applications on Amazon EC2** | Launched Ubuntu LTS `t3.micro` instances with `gp3` EBS volumes, tested EC2 User Data bootstrapping, and configured Security Groups for HTTP/HTTPS traffic. |
-| 2 | **Using AWS CLI on Amazon EC2 (Windows/Ubuntu)** | Installed and used AWS CLI (`aws sts get-caller-identity`, `aws s3 ls`, `aws ec2 describe-instances`) backed by IAM Role credentials. |
-| 3 | **Optimize compute costs with Amazon Lightsail** | Evaluated Amazon Lightsail fixed-price bundles versus EC2 flexibility for web application hosting. |
-| 4 | **Secure Shell Access with AWS SSM Session Manager** | Attached `AmazonSSMManagedInstanceCore` to access Linux instances from the AWS Console without exposing SSH port 22 or distributing `.pem` keys. |
+| **Mon** | Started **Deploy network infrastructure with Amazon VPC**: planned a `10.0.0.0/16` CIDR and created Public/Private Subnets across two AZs. | Clarified when workloads belong in public vs. private subnets. |
+| **Tue** | Attached Internet Gateway, updated Route Tables (`0.0.0.0/0 -> IGW`), compared Security Groups (stateful) vs. NACLs (stateless). | Cleaned up NAT Gateway right after testing since it bills hourly. |
+| **Wed** | Started **Getting Started and Deploying Applications on Amazon EC2**: launched Ubuntu `t3.micro` with 20 GB `gp3` EBS and HTTP port 80 open. | Noted that ephemeral Public IPv4 changes on Stop/Start unless using an Elastic IP. |
+| **Thu** | Tested **EC2 User Data** bootstrapping to install Nginx automatically on first boot. | Verified web access via Public IPv4. |
+| **Fri** | Terminated lab instances and confirmed Billing remained at \$0.00. | Solid grasp of packet flow from Internet → IGW → Route Table → SG → EC2. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Selected **Amazon EC2 (`t3.micro`) + SSM Session Manager** over Lightsail to gain full IAM Role integration, VPC Security Group control, and native Nginx/PM2 customization.
+I spent an hour troubleshooting why my first EC2 could not reach the internet before realizing I forgot to associate the Public Subnet with the custom Route Table—definitely a mistake I won't repeat.

@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-### Week 10 Objectives (Nov 23 – Nov 29, 2026)
+**Period:** Nov 23 – Nov 29, 2026  
+**Topics:** Live EC2 Deployment (`ap-southeast-1`), 30/30 S3 Image Migration & E2E Testing
 
-Execute the live deployment of **ProShop v2** on AWS (`ap-southeast-1`), run full End-to-End (E2E) verification across EC2, S3, SES, and MongoDB Atlas, and finalize all internship documentation for FCAJ submission.
+### Weekly Tasks
 
-### Completed Tasks
+| Day | Activity | Notes / Outcome |
+| --- | --- | --- |
+| **Mon** | Provisioned `ProShop-EC2-Role`, S3 bucket `proshop-v2-images` (public-read `s3:GetObject` + CORS), verified Amazon SES identity, and set up **My Zero-Spend Budget** (\$0.00 / \$1.00). | All core AWS prerequisites ready in `ap-southeast-1`. |
+| **Tue** | Launched `ProShop-v2-Server` (`t3.micro`, Ubuntu LTS, 20 GB `gp3`, attached IAM Role) and allowlisted its Public IPv4 (`56.10.69.119/32`) in MongoDB Atlas. | Verified database user credentials and SRV string. |
+| **Wed** | Connected via **AWS SSM Session Manager**: added **2 GB Swap** for React builds, installed Node.js 20, PM2, and Nginx (`client_max_body_size 10M`), built the app, and seeded 30 products. | Storefront went live at `http://56.10.69.119`. |
+| **Thu** | Verified live Admin upload to S3 `uploads/`, then ran a migration script on EC2 to push all remaining product images to S3 `images/` and update MongoDB URLs. | 30/30 products served directly from S3; verified real HTML order confirmation email from SES in Gmail. |
+| **Fri** | Captured live AWS console/app screenshots, updated the architecture diagram to match our single-EC2 deployment, and published everything to `aws-workshop-phuc`. | Completed live deployment and E2E verification. |
 
-- **Live AWS Infrastructure Provisioning (`ap-southeast-1`):**
-  - Created IAM Role `ProShop-EC2-Role` (`AmazonSSMManagedInstanceCore`, S3, SES) and attached it to EC2 `ProShop-v2-Server` (`t3.micro`, Ubuntu LTS, 20 GB `gp3`).
-  - Provisioned S3 bucket `proshop-v2-images` (public-read `s3:GetObject` policy + CORS), verified the Amazon SES identity (**Verified**), and configured **AWS Zero-Spend Budget** (\$0.00 / \$1.00, **OK**).
-- **Application Deployment via AWS SSM Session Manager:**
-  - Created a **2 GB Swap** file to prevent OOM during React builds, installed Node.js 20 LTS, PM2, and Nginx Reverse Proxy (`client_max_body_size 10M`).
-  - Allowlisted the EC2 Public IPv4 on **MongoDB Atlas** (`ap-southeast-1`), seeded 30 products, and migrated **30/30 product images to Amazon S3** (`images/` and `uploads/`).
-- **Live End-to-End (E2E) Verification:**
-  - Verified live storefront access at `http://56.10.69.119`, persistent user registration in MongoDB Atlas, live Admin image upload to S3 `proshop-v2-images/uploads/`, checkout/test payment, and real HTML order confirmation email delivery via **Amazon SES**.
-- **Final Handover:** Embedded all live AWS evidence into the Hugo Workshop site and prepared final FCAJ deliverables.
+### Reflection
+
+Seeing the live storefront on EC2 serving 30/30 images from S3 and sending real HTML invoices via SES—all at \$0.00 under Free Tier—was the highlight of the internship.

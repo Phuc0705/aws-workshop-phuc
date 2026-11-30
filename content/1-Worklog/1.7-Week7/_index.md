@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-### Week 7 Objectives (Nov 2 – Nov 8, 2026)
+**Period:** Nov 2 – Nov 8, 2026  
+**Topics (Explore AWS Services):** Amazon Route 53 Hybrid DNS, Highly Available Web Application Workshop
 
-Complete the High Availability and Observability modules of **Explore AWS Services**: **Amazon EC2 Auto Scaling**, **Highly Available Web Application Workshop (ALB)**, **Amazon CloudWatch**, and **Amazon SNS**.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Monitoring) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Automate Application Scaling with Amazon EC2 Auto Scaling** | Created Launch Templates and Auto Scaling Groups with CPU Target Tracking scaling policies. |
-| 2 | **Highly Available Web Application Workshop** | Deployed a Multi-AZ web architecture behind an **Application Load Balancer (ALB)** with Target Groups and HTTP 200 health checks. |
-| 3 | **Create System Monitor with Amazon CloudWatch** & **Amazon SNS** | Built CloudWatch metric alarms integrated with **Amazon SNS** email notifications for proactive incident detection. |
+| **Mon** | Completed **Integrated Hybrid DNS between Local and Amazon VPC with Amazon Route 53**: studied Public/Private Hosted Zones, Alias records, and Resolver Inbound/Outbound Endpoints. | Understood bidirectional DNS resolution between on-premises networks and AWS VPC. |
+| **Tue** | Tested internal VPC DNS resolution with `dig`/`nslookup` and reviewed Forwarding Rules. | Clarified enterprise hybrid-cloud DNS patterns. |
+| **Wed** | Started the capstone lab **Highly Available Web Application Workshop**: built a 2-AZ VPC with an Application Load Balancer (ALB) and Target Group. | Fixed an initial `Unhealthy` target issue by updating the health check path to return HTTP `200` and allowing ALB SG inbound traffic. |
+| **Thu** | Connected ALB → Auto Scaling Group → RDS/S3 and simulated a single-EC2 failure. | Verified zero downtime as traffic shifted to the healthy AZ while ASG replaced the terminated node. |
+| **Fri** | Cleaned up all lab resources (ALB, ASG, RDS, Resolver Endpoints), completing **16/16 Explore AWS Services modules**. | Confirmed no lingering hourly charges. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Designing ProShop v2 as **stateless** (externalizing images to S3 and data to MongoDB Atlas) prepares the application to scale effortlessly behind ALB + Auto Scaling in future iterations.
+Tying everything together in the Highly Available Web App workshop was the most rewarding lab of the first 7 weeks.

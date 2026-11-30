@@ -6,19 +6,19 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-### Mục tiêu tuần 2 (28/09 – 04/10/2026)
+**Thời gian:** 28/09/2026 – 04/10/2026  
+**Nội dung học (Explore AWS Services):** AWS IAM, IAM Role, AWS Cloud9
 
-Nắm vững mô hình quản trị định danh và phân quyền theo nguyên tắc đặc quyền tối thiểu (**Least Privilege**) trên **AWS IAM**, cách cấp quyền không cần khóa cứng thông qua **IAM Role**, làm quen **AWS Cloud9** và tham gia sự kiện **Fireside Chat với Dr. Werner Vogels (02/10/2026)**.
+### Công việc thực hiện trong tuần
 
-### Các bài học & thực hành đã hoàn thành
-
-| STT | Nội dung học tập (Explore AWS Services & Sự kiện) | Kết quả đạt được |
+| Ngày | Công việc đã làm | Ghi chú / Kết quả |
 | --- | --- | --- |
-| 1 | **Access Management with AWS Identity and Access Management (AWS IAM)** | Tạo IAM Users, Groups, gán IAM Policies theo nguyên tắc Least Privilege và cấu hình Password Policy thay thế hoàn toàn việc sử dụng Root user hằng ngày. |
-| 2 | **Grant application permissions to access AWS services through IAM Role (AWS IAM)** | Thực hành tạo IAM Role (Instance Profile) gắn trực tiếp cho EC2 để ứng dụng gọi S3/SES bằng thông tin xác thực tạm thời (STS) thay vì lưu `AWS_ACCESS_KEY_ID` trong mã nguồn. |
-| 3 | **Use the Cloud IDE in the browser with AWS Cloud9** | Tìm hiểu môi trường phát triển tích hợp trên trình duyệt (Cloud9), cách đồng bộ Git và tương tác trực tiếp với tài nguyên AWS từ terminal đám mây. |
-| 4 | **Fireside Chat với Dr. Werner Vogels (02/10/2026)** | Tham gia buổi trò chuyện trực tuyến với CTO của Amazon về kiến trúc phân tán, khả năng chịu lỗi, văn hóa vận hành và xu hướng Generative AI. |
+| **Thứ 2** | Thực hành bài **Access Management with AWS IAM**: tạo IAM User dùng hằng ngày, gom vào IAM Group và gán quyền thay vì đăng nhập bằng Root. | Bật MFA cho IAM User, thiết lập Password Policy và tạo Account Alias để đăng nhập tiện hơn. |
+| **Thứ 3** | Đọc kỹ cấu trúc JSON của IAM Policy (`Effect`, `Action`, `Resource`, `Condition`) và thử viết policy giới hạn chỉ đọc S3. | Hiểu rõ nguyên tắc **Least Privilege** (cần quyền gì mới cấp quyền đó, tránh gán `AdministratorAccess` bừa bãi). |
+| **Thứ 4** | Thực hành bài **Grant application permissions to access AWS services through IAM Role**: tạo IAM Role (Instance Profile) rồi gắn cho máy ảo EC2. | Thấy rất tiện vì code chạy trên EC2 tự lấy token tạm thời (STS) để gọi S3 mà không phải lưu `AWS_ACCESS_KEY_ID` trong file `.env`. |
+| **Thứ 5** | Thực hành bài **Use the Cloud IDE in the browser with AWS Cloud9**: tìm hiểu cách mở IDE ngay trên trình duyệt, chạy lệnh AWS CLI và chỉnh sửa code trực tiếp. | Nắm được cách dùng IDE đám mây để test nhanh; sau khi thử xong nhớ tắt/xóa môi trường để tránh tốn giờ EC2 chạy ngầm. |
+| **Thứ 6** | Tham gia **Fireside Chat trực tuyến với Dr. Werner Vogels (02/10/2026)** và ghi chép lại các ý chính về tư duy thiết kế hệ thống phân tán chịu lỗi. | Ghi chú lại nhiều góc nhìn thực tế về vận hành hệ thống và tối ưu chi phí trên Cloud. |
 
-### Bài học rút ra cho dự án ProShop v2
+### Nhận xét cá nhân
 
-- Kiến thức **IAM Role** tuần này được áp dụng trực tiếp khi tạo `ProShop-EC2-Role` gắn cho máy chủ EC2 của ProShop v2, loại bỏ hoàn toàn rủi ro lộ AWS Access Key trên GitHub.
+Phần hay nhất trong tuần là bài **IAM Role**. Trước giờ mình cứ nghĩ muốn gọi API AWS từ backend là phải tạo Access Key rồi dán vào `.env`, giờ mới biết trên EC2 chỉ cần gắn Role là vừa gọn vừa đỡ sợ lộ key khi push lên GitHub.

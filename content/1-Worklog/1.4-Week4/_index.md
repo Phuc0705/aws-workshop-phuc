@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-### Week 4 Objectives (Oct 12 – Oct 18, 2026)
+**Period:** Oct 12 – Oct 18, 2026  
+**Topics (Explore AWS Services):** AWS CLI on EC2, Amazon Lightsail, SSM Session Manager
 
-Design cloud networking with **Amazon VPC**, implement Hybrid DNS resolution with **Amazon Route 53**, inspect packet metadata via **VPC Flow Logs**, and study encrypted **Site-to-Site VPN** connectivity.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Networking Labs) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Deploy network infrastructure with Amazon VPC** | Built a `10.0.0.0/16` VPC with Public/Private Subnets, Internet Gateway, Route Tables, NAT Gateway, Security Groups (stateful), and NACLs (stateless). |
-| 2 | **Integrated Hybrid DNS between Local and Amazon VPC with Amazon Route 53** | Configured Public/Private Hosted Zones and studied Route 53 Resolver Inbound/Outbound Endpoints for bidirectional DNS resolution. |
-| 3 | **VPC Flow Logs & Site-to-Site VPN** | Enabled VPC Flow Logs to audit `ACCEPT`/`REJECT` traffic and reviewed IPSec Site-to-Site VPN architecture. |
+| **Mon** | Completed **Using AWS CLI on Amazon EC2 (Windows/Ubuntu)**: installed AWS CLI v2 and tested `aws sts get-caller-identity` and `aws ec2 describe-instances`. | Confirmed CLI automatically picks up the attached EC2 IAM Role. |
+| **Tue** | Practiced `aws s3 cp` and `aws s3 sync` from EC2 to S3. | Much faster than Console uploads for batch operations. |
+| **Wed** | Completed **Optimize compute costs with Amazon Lightsail**: compared predictable monthly bundles against EC2's IAM/VPC flexibility. | Decided EC2 is a better fit for our capstone integration needs. |
+| **Thu** | Practiced **AWS SSM Session Manager** by attaching `AmazonSSMManagedInstanceCore` and removing inbound SSH port 22. | Initially missed attaching the role; once attached, browser shell access worked without `.pem` keys. |
+| **Fri** | Cleaned up all lab EC2 and Lightsail instances. | Verified zero lingering charges. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Directly guided our EC2 Public Subnet, Route Table, and Security Group design (restricting inbound web traffic to ports `80`/`443`) and outbound connectivity to MongoDB Atlas.
+Switching from `.pem` SSH keys to **SSM Session Manager** was a huge quality-of-life improvement for team work.

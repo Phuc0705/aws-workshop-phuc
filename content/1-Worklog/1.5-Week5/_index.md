@@ -6,18 +6,19 @@ chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-### Week 5 Objectives (Oct 19 – Oct 25, 2026)
+**Period:** Oct 19 – Oct 25, 2026  
+**Topics (Explore AWS Services):** Amazon S3 Static Website Hosting, Amazon RDS
 
-Master object storage with **Amazon S3** (Static Website Hosting, Bucket Policies, Block Public Access, CORS, storage classes) and shared network file storage with **Amazon EFS**.
+### Weekly Tasks
 
-### Completed Labs & Tasks
-
-| # | Learning Module (Explore AWS Services & Storage Labs) | Outcome |
+| Day | Activity | Notes / Outcome |
 | --- | --- | --- |
-| 1 | **Hosting static website with Amazon S3** | Created S3 Buckets, enabled Static Website Hosting, configured public-read `s3:GetObject` Bucket Policies, and studied S3 durability (`99.999999999%`) and lifecycle rules. |
-| 2 | **S3 Security & CORS for Web Applications** | Separated public read (`s3:GetObject`) from private write (`s3:PutObject` restricted to IAM Role) and configured CORS headers. |
-| 3 | **Amazon EFS (Elastic File System)** | Explored shared POSIX/NFS storage across multiple EC2 instances and compared EBS, EFS, and S3 use cases. |
+| **Mon** | Completed **Hosting static website with Amazon S3**: uploaded a sample HTML/CSS site to a bucket in `ap-southeast-1` and enabled Static Website Hosting. | Hit `403 Forbidden` initially until I adjusted Block Public Access and added an `s3:GetObject` Bucket Policy. |
+| **Tue** | Configured public-read policy + CORS and studied S3 Storage Classes and Lifecycle rules. | Learned how to keep writes private (IAM Role only) while allowing public image reads. |
+| **Wed** | Completed **Create a database on Amazon RDS**: created a DB Subnet Group and launched a Free Tier `db.t3.micro` MySQL instance in private subnets. | Restricted port `3306` inbound strictly to the EC2 Security Group. |
+| **Thu** | Connected from EC2 to RDS using the MySQL client, ran test queries, and reviewed Multi-AZ and automated snapshots. | Appreciated how managed databases simplify backups and patching. |
+| **Fri** | Deleted lab RDS instance and test bucket; compared RDS vs. MongoDB/NoSQL for MERN apps. | Kept billing at \$0.00. |
 
-### Key Takeaways for ProShop v2
+### Reflection
 
-- Directly applied to create the **`proshop-v2-images`** S3 bucket, decoupling all product images from local EC2 storage and serving them over HTTPS.
+Debugging the `403 Forbidden` error on S3 taught me how Block Public Access and Bucket Policies interact—directly useful later for `proshop-v2-images`.
