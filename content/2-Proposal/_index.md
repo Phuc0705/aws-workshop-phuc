@@ -73,8 +73,6 @@ User requests flow through the **Internet Gateway** into the **Default VPC (`172
 - *Week 10*: Live AWS deployment (`http://56.10.69.119`), 30/30 S3 image migration, and E2E verification.
 - *Weeks 11 – 12 (Planned)*: Demo video, operational monitoring, capstone defense, and post-grading resource cleanup.
 
-*5-Member Team*: Vòng Lỷ Nàm Phúc (Team Leader, AWS Architecture & SDK Integration), Hoàng Anh Tuấn (Backend & Security), Trương Tiến Đạt (Frontend), Trần Quang Huy (S3/SES & Data), Nguyễn Bảo Anh (E2E QA, Budgets & Runbook).
-
 ### 6. Budget Estimation
 
 Estimated for **`ap-southeast-1` (Singapore)** via [AWS Pricing Calculator](https://calculator.aws/) (24/7, 730 hrs/month):

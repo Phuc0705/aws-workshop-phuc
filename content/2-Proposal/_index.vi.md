@@ -77,13 +77,6 @@ Dự án gồm 2 phần — **tích hợp dịch vụ AWS vào mã nguồn** và
 - *Giai đoạn 3 — Triển khai Live & Kiểm thử E2E (Tuần 10)*: Dựng hạ tầng AWS (`ap-southeast-1`), triển khai live lên EC2 (`http://56.10.69.119`), di chuyển 30/30 ảnh lên S3 và kiểm thử nhận email SES thật.
 - *Giai đoạn 4 — Hoàn thiện, Bảo vệ & Dọn dẹp (Tuần 11 – Tuần 12, dự kiến)*: Quay video demo, theo dõi vận hành/chi phí, tổng duyệt bảo vệ đồ án cuối khóa và dọn dẹp tài nguyên sau khi chấm điểm.
 
-*Phân công nhóm 5 thành viên*
-- **Vòng Lỷ Nàm Phúc** *(Team Leader)*: Kiến trúc AWS, cấu hình IAM/EC2/S3/SES/Budgets, tích hợp AWS SDK v3, triển khai live và điều phối nhóm.
-- **Hoàng Anh Tuấn**: Backend Express/Mongoose, xác thực JWT Cookie và bảo mật API.
-- **Trương Tiến Đạt**: Giao diện React/Redux Toolkit, giỏ hàng, thanh toán và trang quản trị.
-- **Trần Quang Huy**: Cấu hình S3 Bucket Policy/CORS, chuẩn hóa dữ liệu 30 sản phẩm và mẫu email HTML SES.
-- **Nguyễn Bảo Anh**: Kiểm thử E2E, theo dõi log PM2/Nginx, AWS Budgets và tài liệu Runbook.
-
 ### 6. Ước tính ngân sách
 
 Chi phí được đối chiếu theo đơn giá Region **`ap-southeast-1` (Singapore)** trên [AWS Pricing Calculator](https://calculator.aws/), giả định chạy 24/7 (730 giờ/tháng):
