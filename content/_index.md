@@ -25,6 +25,8 @@ chapter: false
 
 &emsp; **Internship Duration:** From 21/09/2026 to 21/12/2026
 
+{{< asset-image src="images/avatar.jpg" alt="Profile photo of Vong Ly Nam Phuc" >}}
+
 ### Report Content
 
 1.  [Worklog](1-Worklog/)

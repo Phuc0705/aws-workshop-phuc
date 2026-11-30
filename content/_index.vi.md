@@ -21,6 +21,8 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 21/09/2026 đến ngày 21/12/2026
 
+{{< asset-image src="images/avatar.jpg" alt="Ảnh đại diện Vòng Lỷ Nàm Phúc" >}}
+
 ### Nội dung báo cáo
 
 1.  [Worklog](1-Worklog/)
