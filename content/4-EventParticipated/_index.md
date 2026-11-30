@@ -6,9 +6,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During the internship, I attended two program events documented in the report:
+During the First Cloud AI Journey internship, I participated in the following AWS community event:
 
-1. [Fireside Chat with Dr. Werner Vogels — October 2, 2026](4.1-Event1/)
-2. [In-person learning at the AWS Vietnam office — November 11, 2026](4.2-Event2/)
-
-The report does not include further event-program details or event photographs.
+1. [4.1. Fireside Chat with Dr. Werner Vogels (Oct 2, 2026)](4.1-event1/)

@@ -1,19 +1,22 @@
 ---
-title: "Create the VPC and public subnet"
+title: "Network Configuration (Default VPC & Security Group)"
 date: 2026-11-29
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-## Create the network
+## Using Default VPC and Security Group
 
-1. In the VPC console, create a VPC with IPv4 CIDR `10.0.0.0/16`.
-2. Create a public subnet in the selected Availability Zone. Choose a non-overlapping subnet CIDR inside the VPC (for example, `10.0.1.0/24`).
-3. Create and attach an Internet Gateway to the VPC.
-4. Create a route table, add `0.0.0.0/0` pointing to the Internet Gateway, associate the route table with the public subnet, and enable public IPv4 assignment if needed.
-5. Create a security group for the web server. Allow inbound TCP 80 and 443 from the required client range. Do **not** add inbound TCP 22; administration will use SSM.
+To deploy cleanly within the **AWS Free Tier** in `ap-southeast-1`, ProShop v2 uses the **Default VPC (`172.31.0.0/16`)**, which already includes Public Subnets, an Internet Gateway, and a default route (`0.0.0.0/0 -> igw`).
 
-The public subnet and Internet Gateway provide the network path for the public web endpoint and the instance's outbound service access. Attach an Elastic IP to the instance in Step 6 so its address remains stable for the MongoDB Atlas allowlist.
+Configure the **Security Group** attached to `ProShop-v2-Server` as follows:
 
-> **TODO-ẢNH: Chụp VPC, Public Subnet, Internet Gateway, default route and Security Group showing only inbound 80/443.**
+1. **Inbound Rules:**
+   - **HTTP (TCP `80`)** from `0.0.0.0/0` for public web access via Nginx Reverse Proxy.
+   - **HTTPS (TCP `443`)** from `0.0.0.0/0` for future TLS/SSL enablement.
+   - Avoid exposing SSH port `22` to the internet; manage the instance via **AWS Systems Manager Session Manager**.
+2. **Outbound Rules:**
+   - Allow outbound HTTPS (`443`) for AWS S3, SES, and SSM endpoints, plus MongoDB Atlas connectivity.
+
+> **Production Note:** For multi-tier production scaling, provision a dedicated Custom VPC (e.g., `10.0.0.0/16`) placing an Application Load Balancer in Public Subnets and EC2 instances in Private Subnets.

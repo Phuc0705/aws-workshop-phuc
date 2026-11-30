@@ -1,4 +1,4 @@
----
+﻿---
 title: "Configure S3 and SES"
 date: 2026-11-29
 weight: 5
@@ -40,7 +40,6 @@ Public reads require the relevant S3 Block Public Access controls to permit this
 
 {{< asset-image src="images/proshop/code-sendorderemail.png" alt="SES order-email implementation" >}}
 
-> **TODO-ẢNH: Chụp S3 bucket and public-read policy configuration, plus SES sender identity with `Verified` status.**
 
 ## Live S3 & SES Evidence
 

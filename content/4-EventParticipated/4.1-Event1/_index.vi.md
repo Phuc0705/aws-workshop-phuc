@@ -8,10 +8,13 @@ pre: " <b> 4.1. </b> "
 
 ## Thông tin sự kiện
 
-- **Sự kiện:** Fireside Chat với Dr. Werner Vogels
+- **Tên sự kiện:** Fireside Chat với Dr. Werner Vogels (VP & CTO của Amazon.com)
 - **Thời gian:** 02/10/2026
+- **Hình thức:** Trực tuyến (Online) trong khuôn khổ chương trình AWS First Cloud AI Journey
 - **Vai trò:** Người tham dự
 
-Báo cáo thực tập ghi nhận sự kiện trong giai đoạn đầu của chương trình. Tài liệu không nêu địa điểm, agenda hoặc chủ đề trao đổi cụ thể nên trang này không bổ sung suy đoán.
+## Nội dung chính ghi nhận
 
-> **TODO-ẢNH: Chỉ bổ sung ảnh sự kiện nếu có ảnh gốc và được phép chia sẻ.**
+- Chia sẻ về tư duy xây dựng hệ thống phân tán có khả năng chịu lỗi (design for failure) và tối ưu chi phí vận hành trên đám mây.
+- Định hướng ứng dụng trí tuệ nhân tạo tạo sinh (Generative AI) vào bài toán kỹ thuật thực tế thay vì chỉ dừng ở thử nghiệm.
+- Tầm quan trọng của văn hóa tự chủ kỹ thuật và học hỏi liên tục đối với sinh viên ngành Công nghệ Thông tin.

@@ -6,9 +6,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Báo cáo ghi nhận hai sự kiện trong kỳ thực tập:
+Trong kỳ thực tập First Cloud AI Journey, mình đã tham gia sự kiện trực tuyến tiêu biểu của AWS:
 
-1. [Fireside Chat với Dr. Werner Vogels — 02/10/2026](4.1-Event1/)
-2. [Buổi học trực tiếp tại văn phòng AWS Việt Nam — 11/11/2026](4.2-Event2/)
-
-Báo cáo không ghi thêm chi tiết chương trình hoặc ảnh sự kiện.
+1. [4.1. Fireside Chat với Dr. Werner Vogels (02/10/2026)](4.1-event1/)

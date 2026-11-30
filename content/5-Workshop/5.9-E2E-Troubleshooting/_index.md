@@ -1,4 +1,4 @@
----
+﻿---
 title: "End-to-end tests and troubleshooting"
 date: 2026-11-29
 weight: 9
@@ -32,7 +32,6 @@ Run these checks against the deployed URL and record actual results; do not trea
 | Session Manager cannot connect | Instance role/profile or SSM Agent is not ready | Attach `ProShop-EC2-Role` with `AmazonSSMManagedInstanceCore`; confirm SSM Agent and outbound connectivity. |
 | ALB target is unhealthy | Health check returns 404 or target security group blocks ALB traffic | Set a health-check path returning HTTP 200 and allow inbound only from the ALB security group. This applies to the ALB lab/future scaling design, not the single-instance ProShop setup. |
 
-> **TODO-ẢNH: Chụp E2E trên URL EC2, ảnh sản phẩm đọc từ S3, đơn hàng lưu trong Atlas và email SES đã nhận.**
 
 ## Live End-to-End (E2E) Verification Evidence
 

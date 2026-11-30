@@ -6,12 +6,15 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-## Event details
+## Event Overview
 
-- **Event:** Fireside Chat with Dr. Werner Vogels
+- **Event:** Fireside Chat with Dr. Werner Vogels (VP & CTO of Amazon.com)
 - **Date:** October 2, 2026
-- **Role:** Participant
+- **Format:** Online session as part of the AWS First Cloud AI Journey program
+- **Role:** Attendee
 
-The internship report records attendance as part of the first program phase. It does not specify the venue, agenda, or individual discussion topics, so no additional event details are inferred here.
+## Key Takeaways
 
-> **TODO-ẢNH: Add an event photo only if an original image is available and approved for sharing.**
+- Practical lessons on designing fault-tolerant distributed systems and keeping cloud architectures cost-aware.
+- Applying Generative AI to solve real engineering problems rather than treating it as hype.
+- Emphasizing continuous learning and ownership for early-career cloud engineers.

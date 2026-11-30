@@ -1,4 +1,4 @@
----
+﻿---
 title: "Connect MongoDB Atlas"
 date: 2026-11-29
 weight: 8
@@ -22,7 +22,6 @@ The Compass image below documents the collections visible in the supplied local-
 
 {{< asset-image src="images/proshop/mongo-compass.png" alt="MongoDB Compass collections" >}}
 
-> **TODO-ẢNH: Chụp MongoDB Atlas Network Access có Elastic IP `/32` và xác nhận backend EC2 kết nối thành công; che URI, username và account details.**
 
 ## Live MongoDB Atlas Network Access Evidence
 

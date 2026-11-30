@@ -1,4 +1,4 @@
----
+﻿---
 title: "Prerequisites"
 date: 2026-11-29
 weight: 2
@@ -19,7 +19,6 @@ pre: " <b> 5.2. </b> "
 
 Use placeholders in this guide. Store the database URI, JWT secret, and other application secrets only in the EC2 environment file with restricted permissions. Do not commit `.env` files or paste secrets into screenshots. The EC2 instance uses an IAM role for AWS API access; do not configure access keys on the instance.
 
-> **TODO-ẢNH: Chụp AWS Console thể hiện Region `ap-southeast-1` và AWS Budgets alert đã cấu hình.**
 
 ## Live AWS Budgets & Region Evidence
 

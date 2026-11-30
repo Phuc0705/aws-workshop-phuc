@@ -1,4 +1,4 @@
----
+﻿---
 title: "Deploy the application"
 date: 2026-11-29
 weight: 7
@@ -78,7 +78,6 @@ pm2 save
 pm2 status
 ```
 
-> **TODO-ẢNH: Chụp website ProShop được truy cập qua Elastic IP/Public IP của EC2. Ảnh giao diện hiện có là localhost, chưa chứng minh deployment này.**
 
 ## Live Deployment & 30/30 S3 Image Migration Evidence
 
