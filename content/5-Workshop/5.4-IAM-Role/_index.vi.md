@@ -36,3 +36,11 @@ pre: " <b> 5.4. </b> "
 
 Không tạo hoặc lưu AWS access key dài hạn cho ứng dụng. Kiểm tra ARN tài nguyên và chỉ cấp quyền cần thiết cho bucket và sender identity.
 
+
+## Minh chứng cấu hình thực tế trên AWS IAM
+
+Ảnh dưới đây xác nhận IAM Role **`ProShop-EC2-Role`** đã được tạo và gắn 3 quyền cần thiết (`AmazonSSMManagedInstanceCore`, `AmazonS3FullAccess`, `AmazonSESFullAccess`) cho máy chủ EC2:
+
+{{< asset-image src="images/proshop/aws-iam-role-summary.jpg" alt="Thông tin tổng quan IAM Role ProShop-EC2-Role trên AWS Console" >}}
+
+{{< asset-image src="images/proshop/aws-iam-role-policies.jpg" alt="Danh sách 3 chính sách quyền gắn cho ProShop-EC2-Role" >}}

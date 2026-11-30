@@ -36,3 +36,11 @@ pre: " <b> 5.4. </b> "
 
 Do not create or store long-lived AWS access keys for the application. Review the resource ARNs and keep permissions limited to the required bucket and sender identity.
 
+
+## Live AWS IAM Role Evidence
+
+The screenshots below verify **`ProShop-EC2-Role`** with its 3 attached managed policies (`AmazonSSMManagedInstanceCore`, `AmazonS3FullAccess`, `AmazonSESFullAccess`):
+
+{{< asset-image src="images/proshop/aws-iam-role-summary.jpg" alt="ProShop-EC2-Role Summary in AWS IAM Console" >}}
+
+{{< asset-image src="images/proshop/aws-iam-role-policies.jpg" alt="Attached Permissions Policies for ProShop-EC2-Role" >}}
