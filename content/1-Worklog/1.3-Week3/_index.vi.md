@@ -1,59 +1,24 @@
 ---
-title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký công việc Tuần 3"
+date: 2026-10-05
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 3 (05/10 – 11/10/2026)
 
-### Mục tiêu tuần 3:
+Làm chủ dịch vụ máy chủ ảo **Amazon EC2**, thực hành thao tác qua **AWS CLI**, so sánh phương án tối ưu chi phí với **Amazon Lightsail**, và truy cập máy chủ an toàn không cần mở cổng SSH 22 bằng **AWS Systems Manager Session Manager**.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các bài học & thực hành đã hoàn thành
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| STT | Nội dung học tập (Explore AWS Services & Lab mở rộng) | Kết quả đạt được |
+| --- | --- | --- |
+| 1 | **Getting Started and Deploying Applications on Amazon EC2** | Khởi chạy EC2 Ubuntu LTS (`t3.micro`), cấu hình ổ đĩa EBS `gp3`, viết User Data tự động cài phần mềm và cấu hình Security Group cho lưu lượng web. |
+| 2 | **Using AWS CLI on Amazon EC2 (Windows/Ubuntu)** | Cài đặt và thực hành các lệnh AWS CLI (`aws sts get-caller-identity`, `aws s3 ls`, `aws ec2 describe-instances`) kết hợp IAM Role để quản trị tài nguyên qua dòng lệnh. |
+| 3 | **Optimize compute costs with Amazon Lightsail** | Tìm hiểu Amazon Lightsail (gói compute + storage + băng thông cố định theo tháng) và so sánh với EC2 khi chọn kiến trúc triển khai phù hợp cho dự án nhóm. |
+| 4 | **Truy cập máy chủ với AWS SSM Session Manager** | Gắn policy `AmazonSSMManagedInstanceCore` vào IAM Role để mở shell trực tiếp trên trình duyệt qua Session Manager mà không cần quản lý file `.pem` hay mở cổng SSH 22 ra Internet. |
 
+### Bài học rút ra cho dự án ProShop v2
 
-### Kết quả đạt được tuần 3:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Nhóm quyết định chọn **Amazon EC2 (`t3.micro`)** kết hợp **SSM Session Manager** (thay vì Lightsail) để chủ động tích hợp sâu IAM Role, VPC Security Group, Nginx Reverse Proxy và PM2 cho ứng dụng MERN Stack.

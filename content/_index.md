@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-09-18
 weight: 1
 chapter: false
 ---
@@ -8,18 +8,12 @@ chapter: false
     
 # Internship Report
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+
 
 ### Student Information:
-&emsp; **Full Name:** Nguyen Van A
+&emsp; **Full Name:** Vong Ly Nam Phuc
 
-&emsp; **Phone Number:** 0989888999 
-
-&emsp; **Email:** Anguyenvan@gmail.com
-
-&emsp; **University:** Ho Chi Minh City University of Technology and Education
+&emsp; **University:** UMT (University of Management and Technology)
 
 &emsp; **Major:** Information Technology
 
@@ -29,9 +23,7 @@ chapter: false
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 12/08/2025 to 12/11/2025
-
-![Your profile picture](/images/avatar.png)
+&emsp; **Internship Duration:** From 21/09/2026 to 29/11/2026
 
 ### Report Content
 

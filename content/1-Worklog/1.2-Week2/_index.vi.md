@@ -1,59 +1,24 @@
 ---
-title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký công việc Tuần 2"
+date: 2026-09-28
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 2 (28/09 – 04/10/2026)
 
-### Mục tiêu tuần 2:
+Nắm vững mô hình quản trị định danh và phân quyền theo nguyên tắc đặc quyền tối thiểu (**Least Privilege**) trên **AWS IAM**, cách cấp quyền không cần khóa cứng thông qua **IAM Role**, làm quen **AWS Cloud9** và tham gia sự kiện **Fireside Chat với Dr. Werner Vogels (02/10/2026)**.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các bài học & thực hành đã hoàn thành
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| STT | Nội dung học tập (Explore AWS Services & Sự kiện) | Kết quả đạt được |
+| --- | --- | --- |
+| 1 | **Access Management with AWS Identity and Access Management (AWS IAM)** | Tạo IAM Users, Groups, gán IAM Policies theo nguyên tắc Least Privilege và cấu hình Password Policy thay thế hoàn toàn việc sử dụng Root user hằng ngày. |
+| 2 | **Grant application permissions to access AWS services through IAM Role (AWS IAM)** | Thực hành tạo IAM Role (Instance Profile) gắn trực tiếp cho EC2 để ứng dụng gọi S3/SES bằng thông tin xác thực tạm thời (STS) thay vì lưu `AWS_ACCESS_KEY_ID` trong mã nguồn. |
+| 3 | **Use the Cloud IDE in the browser with AWS Cloud9** | Tìm hiểu môi trường phát triển tích hợp trên trình duyệt (Cloud9), cách đồng bộ Git và tương tác trực tiếp với tài nguyên AWS từ terminal đám mây. |
+| 4 | **Fireside Chat với Dr. Werner Vogels (02/10/2026)** | Tham gia buổi trò chuyện trực tuyến với CTO của Amazon về kiến trúc phân tán, khả năng chịu lỗi, văn hóa vận hành và xu hướng Generative AI. |
 
+### Bài học rút ra cho dự án ProShop v2
 
-### Kết quả đạt được tuần 2:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Kiến thức **IAM Role** tuần này được áp dụng trực tiếp khi tạo `ProShop-EC2-Role` gắn cho máy chủ EC2 của ProShop v2, loại bỏ hoàn toàn rủi ro lộ AWS Access Key trên GitHub.

@@ -1,115 +1,58 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-11-29
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
-
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+## ProShop v2 — E-Commerce Platform on AWS
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+**ProShop v2** is a 5-member capstone project migrating a full-featured **MERN Stack** e-commerce platform (MongoDB, Express.js, React 18 + Redux Toolkit, Node.js) from `localhost` to **Amazon Web Services (AWS)** in **Asia Pacific (Singapore) — `ap-southeast-1`**.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+The live deployment combines **Amazon EC2** (`t3.micro`, Ubuntu LTS, Nginx + PM2), **Amazon S3** (`proshop-v2-images`) serving 30/30 product images, **Amazon SES** for automated HTML order confirmation emails, **AWS IAM Role (`ProShop-EC2-Role`)** for keyless authentication, and **MongoDB Atlas (`ap-southeast-1`)** over TLS/SRV. The system is **deployed live and E2E-verified** entirely within the **AWS Free Tier** (\$0.00/month).
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+### 2. Problem Statement, Solution & Scope
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+- **In-Scope:** AWS SDK v3 S3 (`backend/routes/uploadRoutes.js`) and SES (`backend/utils/sendOrderEmail.js`, `orderController.js`) integration; S3 public-read `s3:GetObject` policy + CORS; SES Verified Identity; `ProShop-EC2-Role`; Ubuntu EC2 + 2 GB Swap + Nginx + PM2; `COOKIE_SECURE`; MongoDB Atlas IP allowlisting; AWS Zero-Spend Budget; and live E2E verification.
+- **Out-of-Scope / Future Roadmap:** Multi-AZ Application Load Balancer + Auto Scaling Group, Amazon CloudFront CDN + WAF, Amazon DocumentDB migration, and CI/CD pipelines.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 3. System Architecture & Data Model
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+{{< asset-image src="images/proshop/arch-diagram.png" alt="ProShop v2 AWS Architecture Diagram" >}}
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+1. Customers and administrators access the React SPA and Express REST API through **Nginx Reverse Proxy** (port 80) on **Amazon EC2**.
+2. The backend assumes **`ProShop-EC2-Role`** via AWS SDK v3 to upload product images to **Amazon S3** and deliver transactional order emails via **Amazon SES**.
+3. **MongoDB Atlas** stores `users`, `products`, and `orders` over encrypted TLS/SRV restricted to the EC2 `/32` IP.
+4. Administrators operate the instance through **AWS Systems Manager Session Manager**.
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+{{< asset-image src="images/proshop/erd-diagram.png" alt="ProShop v2 Database ERD" >}}
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+### 4. Technology Stack & Team Roles
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+| Layer | Live Implementation |
+| --- | --- |
+| Application | Node.js 20 LTS, Express 4, React 18, Redux Toolkit |
+| Compute & Proxy | Amazon EC2 `t3.micro` (Ubuntu LTS, 2 GB Swap), Nginx, PM2 |
+| Storage & Database | Amazon S3 (`proshop-v2-images`), 20 GB `gp3` EBS, MongoDB Atlas M0 |
+| Identity & Security | IAM Role `ProShop-EC2-Role`, AWS SSM Session Manager, JWT HTTP-only Cookie |
+| Messaging & Cost | Amazon SES (HTML order confirmation), AWS Zero-Spend Budget (\$0.00 / \$1.00) |
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+**5-Member Team:** Vòng Lỷ Nàm Phúc (Team Leader, AWS Architecture & SDK Integration), Hoàng Anh Tuấn (Backend & Security), Trương Tiến Đạt (Frontend), Trần Quang Huy (Storage & Messaging), Nguyễn Bảo Anh (Monitoring & QA).
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+### 5. Budget Estimate (`ap-southeast-1`)
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+| Service | Configuration | AWS Free Tier (First 12 Months) | Post-Free Tier / Month |
+| --- | --- | --- | --- |
+| **Amazon EC2** | 1 × `t3.micro` (730 hrs/mo) | \$0.00 | ~\$9.64 |
+| **Amazon EBS** | 20 GB `gp3` | \$0.00 | ~\$1.92 |
+| **Amazon S3** | Product images (< 5 GB) | \$0.00 | ~\$0.30 |
+| **Amazon SES** | Order emails (< 3,000/mo) | \$0.00 | ~\$0.50 |
+| **MongoDB Atlas** | M0 Shared Cluster (512 MB) | \$0.00 | \$0.00 |
+| **Total** | | **\$0.00 / month** | **~\$12.36 / month** |
 
-Total: $0.7/month, $8.40/12 months
+### 6. Live Deployment Proof
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
-
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
-
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
-
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
-
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+{{< asset-image src="images/proshop/aws-live-storefront.jpg" alt="ProShop Cloud running live on AWS EC2 with Amazon S3 product images" >}}

@@ -1,59 +1,24 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+title: "Nhật ký công việc Tuần 10"
+date: 2026-11-23
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu tuần 10 (23/11 – 29/11/2026)
 
-### Mục tiêu tuần 10:
+Triển khai trực tuyến (Live Deployment) toàn bộ hệ thống **ProShop v2** lên hạ tầng AWS tại `ap-southeast-1`, kiểm thử đầu-cuối (E2E) mọi luồng nghiệp vụ thật và hoàn thiện tài liệu Workshop + Báo cáo thực tập bàn giao.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Các công việc đã hoàn thành
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Kết quả đạt được tuần 10:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- **Khởi tạo hạ tầng AWS thực tế (`ap-southeast-1`):**
+  - Tạo IAM Role `ProShop-EC2-Role` (gắn `AmazonSSMManagedInstanceCore`, S3, SES) và gắn trực tiếp vào EC2 `ProShop-v2-Server` (`t3.micro`, Ubuntu LTS, 20 GB `gp3`).
+  - Tạo S3 Bucket `proshop-v2-images` (Bucket Policy public-read `s3:GetObject` + CORS) và xác minh sender/recipient identity trên Amazon SES (trạng thái **Verified**).
+  - Thiết lập **AWS Zero-Spend Budget** (\$0.00 / \$1.00, trạng thái **OK**).
+- **Triển khai ứng dụng qua AWS SSM Session Manager:**
+  - Tạo **2 GB Swap** chống OOM khi build React, cài Node.js 20 LTS, PM2 và Nginx Reverse Proxy (`client_max_body_size 10M`).
+  - Whitelist Public IPv4 của EC2 trên **MongoDB Atlas** (`ap-southeast-1`), nạp 30 sản phẩm mẫu và chạy script di chuyển toàn bộ **30/30 ảnh sản phẩm lên Amazon S3** (`images/` và `uploads/`).
+- **Kiểm thử E2E trực tuyến thành công:**
+  - Truy cập công khai qua Public IP EC2 (`http://56.10.69.119`), đăng ký tài khoản lưu vĩnh viễn trên MongoDB Atlas, Admin upload ảnh mới trực tiếp lên S3 `proshop-v2-images/uploads/`, đặt hàng + thanh toán thử nghiệm và nhận email hóa đơn HTML thật từ **Amazon SES** trong hộp thư Gmail.
+- **Hoàn thiện bàn giao:** Tập hợp đầy đủ ảnh minh chứng thực tế vào trang Workshop Hugo, hoàn tất báo cáo thực tập và nộp cổng FCAJ.
