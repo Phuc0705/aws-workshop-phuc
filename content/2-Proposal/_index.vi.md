@@ -23,7 +23,7 @@ Bản chạy cục bộ gặp 3 hạn chế: không thể truy cập công khai 
 
 ### 3. Kiến trúc hệ thống & Cơ sở dữ liệu
 
-{{< asset-image src="images/proshop/arch-diagram.png" alt="Sơ đồ kiến trúc AWS của ProShop v2" >}}
+{{< asset-image src="images/proshop/arch-diagram-live.jpg" alt="Sơ đồ kiến trúc AWS triển khai thực tế của ProShop v2 tại ap-southeast-1" >}}
 
 1. Người dùng và quản trị viên truy cập giao diện React + Express API qua **Nginx Reverse Proxy** (cổng 80) trên **Amazon EC2**.
 2. Backend sử dụng **IAM Role (`ProShop-EC2-Role`)** và **AWS SDK v3** để upload ảnh trực tiếp lên **Amazon S3** và gửi email xác nhận đơn hàng qua **Amazon SES**.

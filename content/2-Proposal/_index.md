@@ -21,7 +21,7 @@ The live deployment combines **Amazon EC2** (`t3.micro`, Ubuntu LTS, Nginx + PM2
 
 ### 3. System Architecture & Data Model
 
-{{< asset-image src="images/proshop/arch-diagram.png" alt="ProShop v2 AWS Architecture Diagram" >}}
+{{< asset-image src="images/proshop/arch-diagram-live.jpg" alt="ProShop v2 Live AWS Architecture Diagram (ap-southeast-1)" >}}
 
 1. Customers and administrators access the React SPA and Express REST API through **Nginx Reverse Proxy** (port 80) on **Amazon EC2**.
 2. The backend assumes **`ProShop-EC2-Role`** via AWS SDK v3 to upload product images to **Amazon S3** and deliver transactional order emails via **Amazon SES**.
