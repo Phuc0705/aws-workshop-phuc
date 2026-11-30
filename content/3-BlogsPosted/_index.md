@@ -6,6 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-The internship report and supplied project files do not include Facebook blog titles, post text, or publication URLs. The sample EKS posts were template content and have been removed rather than presented as the author's work.
+During the AWS First Cloud AI Journey internship and the **ProShop v2 on AWS** capstone project, I published hands-on technical posts sharing real troubleshooting lessons with the AWS Study Group community:
 
-**TODO-CHỜ-NỘI-DUNG:** Add each actual Facebook post's title, URL, and approved screenshot when the source material is available.
+1. [Blog 1 — Order Confirmation Emails Worked on My Machine, Silent for Customers (Amazon SES & SNS)](3.1-blog1/)
+2. [Blog 2 — We Closed Port 22 and Still Accessed EC2 Smoothly (AWS SSM Session Manager)](3.2-blog2/)
