@@ -8,6 +8,8 @@ pre: " <b> 3.3. </b> "
 
 {{< asset-image src="images/blogs/blog-cost-optimization.jpg" alt="Kiến trúc tối ưu chi phí và tự động hóa FinOps trên AWS" >}}
 
+> **Link bài đăng gốc trên AWS Study Group:** [Xem trên Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2352451235519835&hoisted_section_header_type=recently_seen&locale=vi_VN)
+
 Khi sử dụng AWS, có bao giờ mọi người thắc mắc tại sao ứng dụng không có nhiều người truy cập nhưng hóa đơn hàng tháng vẫn tăng?
 
 Đôi khi nguyên nhân không nằm ở lượng người dùng mà đến từ việc quản lý tài nguyên chưa hợp lý, chẳng hạn như quên tắt EC2, sử dụng cấu hình máy chủ quá lớn hoặc lưu trữ những dữ liệu không còn cần thiết. Trong bài viết này, mình muốn chia sẻ một số kiến thức tìm hiểu được về **AWS Cost Optimization** và cách áp dụng vào thực tế.

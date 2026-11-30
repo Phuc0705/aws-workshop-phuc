@@ -8,6 +8,8 @@ pre: " <b> 3.3. </b> "
 
 {{< asset-image src="images/blogs/blog-cost-optimization.jpg" alt="AWS Cost Optimization and FinOps Automation Architecture" >}}
 
+> **Original AWS Study Group Post:** [View on Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2352451235519835&hoisted_section_header_type=recently_seen&locale=vi_VN)
+
 Ever wondered why your AWS bill keeps growing even with very low traffic? Often the culprit isn't user load—it's idle EC2/RDS instances running 24/7, unattached EBS volumes, forgotten NAT Gateways or Load Balancers, oversized instances, or indefinite CloudWatch Logs retention.
 
 ### 1. FinOps & Visibility Tools
