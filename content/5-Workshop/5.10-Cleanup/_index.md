@@ -1,21 +1,60 @@
 ---
-title: "Clean up resources"
+title: "Resource Cleanup"
 date: 2026-11-29
 weight: 10
 chapter: false
 pre: " <b> 5.10. </b> "
 ---
 
-## Avoid ongoing charges
+After finishing E2E verification, recording the demo video, and completing grading, **clean up all AWS resources in the order below** to avoid post-Free Tier charges.
 
-Before deleting anything, export or back up data that must be retained. Do not delete a shared or production database without its owner's approval.
+> **Important:** Do not run cleanup while instructors or mentors are still evaluating the live URL `http://56.10.69.119`.
 
-1. Stop the application and terminate the workshop EC2 instance when it is no longer needed.
-2. Disassociate and release the Elastic IP if it will not be reused.
-3. Empty the workshop S3 bucket, then delete the bucket. Confirm it contains no retained product images.
-4. Remove the MongoDB Atlas IP access-list entry if the instance has been removed and the address is no longer needed.
-5. After dependent resources are removed, delete the unused security group, route table, subnet, and Internet Gateway/VPC.
-6. Detach and delete the workshop IAM role only after no EC2 instance or workload uses it. Remove SES identities only if they were created solely for this workshop.
-7. Review AWS Budgets, Billing, and Cost Explorer for remaining resources and usage.
+---
 
-AWS Budgets alerts do not automatically stop resources. Recheck the console after cleanup; keep only resources required for continued operation.
+### Step 1: Terminate EC2 (`ProShop-v2-Server`) & Verify EBS Volumes
+
+1. Open **AWS Console → EC2 → Instances** in **`ap-southeast-1`**.
+2. Select **`ProShop-v2-Server`**, click **Instance state → Terminate (delete) instance**, and confirm.
+3. Wait until the state changes to **`Terminated`**.
+4. Open **Elastic Block Store → Volumes** and confirm the `20 GiB gp3` volume was deleted automatically (delete any leftover `Available` volumes manually).
+
+---
+
+### Step 2: Release Elastic IPs (if any) & Remove Custom Security Group
+
+1. Open **EC2 → Network & Security → Elastic IPs**: if an Elastic IP was allocated, choose **Actions → Disassociate Elastic IP address**, then **Actions → Release Elastic IP addresses** *(unattached Elastic IPs incur hourly charges)*.
+2. Open **EC2 → Network & Security → Security Groups**: delete the custom ProShop Security Group (leave the `default` Security Group intact).
+
+---
+
+### Step 3: Empty and Delete S3 Bucket (`proshop-v2-images`)
+
+1. Open **Amazon S3 → Buckets** and select **`proshop-v2-images`**.
+2. Click **Empty**, type `permanently delete`, and confirm.
+3. Return to the bucket list, select **`proshop-v2-images`**, click **Delete**, enter `proshop-v2-images`, and confirm.
+
+---
+
+### Step 4: Delete IAM Role (`ProShop-EC2-Role`)
+
+1. Open **IAM → Roles**, search for **`ProShop-EC2-Role`**, click **Delete**, and confirm by typing the role name.
+
+---
+
+### Step 5: Remove Amazon SES Identity (Optional)
+
+1. Open **Amazon SES → Identities** (`ap-southeast-1`), select your verified email, and click **Delete** if no longer needed.
+
+---
+
+### Step 6: Remove EC2 IP from MongoDB Atlas
+
+1. Open **MongoDB Atlas → Network Access** and delete the EC2 IP entry (`56.10.69.119/32`).
+2. Optionally **Pause** or **Terminate** the cluster under **Database → Clusters** if no longer needed.
+
+---
+
+### Step 7: Verify AWS Billing & AWS Budgets
+
+1. Check **Billing and Cost Management → Bills** and **Budgets (`My Zero-Spend Budget`)** after 24 hours to confirm zero running resources and a **\$0.00** balance.
