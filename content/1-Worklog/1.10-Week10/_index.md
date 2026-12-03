@@ -17,7 +17,7 @@ pre: " <b> 1.10. </b> "
 | **Tue** | Launched `ProShop-v2-Server` (`t3.micro`, Ubuntu LTS, 20 GB `gp3`, attached IAM Role) and allowlisted its Public IPv4 (`56.10.69.119/32`) in MongoDB Atlas. | Verified database user credentials and SRV string. |
 | **Wed** | Connected via **AWS SSM Session Manager**: added **2 GB Swap** for React builds, installed Node.js 20, PM2, and Nginx (`client_max_body_size 10M`), built the app, and seeded 30 products. | Storefront went live at `http://56.10.69.119`. |
 | **Thu** | Verified live Admin upload to S3 `uploads/`, then ran a migration script on EC2 to push all remaining product images to S3 `images/` and update MongoDB URLs. | 30/30 products served directly from S3; verified real HTML order confirmation email from SES in Gmail. |
-| **Fri** | Captured live AWS console/app screenshots, updated the architecture diagram to match our single-EC2 deployment, and published everything to `aws-workshop-phuc`. | Completed live deployment and E2E verification. |
+| **Fri** | Captured live AWS screenshots, updated the architecture diagram, published 3 technical blogs, recorded the E2E demo video, and completed the Hugo Workshop GitHub Pages & FCAJ portal submission (before Nov 30, 2026). | Completed live deployment, Workshop, demo video, and FCAJ submission on schedule. |
 
 ### Reflection
 

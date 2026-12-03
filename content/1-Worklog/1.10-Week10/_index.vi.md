@@ -17,7 +17,7 @@ pre: " <b> 1.10. </b> "
 | **Thứ 3** | Khởi tạo EC2 `ProShop-v2-Server` (`t3.micro`, Ubuntu LTS, 20 GB `gp3`, gắn `ProShop-EC2-Role`), lấy Public IPv4 (`56.10.69.119`) thêm vào IP Access List (`/32`) của MongoDB Atlas (`ap-southeast-1`). | Đổi mật khẩu DB user chỉ gồm chữ và số để tránh lỗi ký tự đặc biệt trong chuỗi `mongodb+srv://`. |
 | **Thứ 4** | Kết nối EC2 qua **AWS SSM Session Manager**: tạo **2 GB Swap** (tránh tràn RAM 1 GB khi build React), cài Node.js 20 LTS, Nginx (`client_max_body_size 10M`), PM2, clone `Phuc0705/ProShop-v2`, tạo `.env` và build chạy ứng dụng. | Web lên sóng công khai tại `http://56.10.69.119`, nạp dữ liệu 30 sản phẩm lên MongoDB Atlas thành công. |
 | **Thứ 5** | Test upload ảnh từ trang Admin lên S3 (`proshop-v2-images/uploads/`), sau đó viết script Node.js chạy trực tiếp trên EC2 đẩy toàn bộ 29 ảnh sản phẩm còn lại lên `images/` và cập nhật link S3 trong MongoDB Atlas. | 30/30 sản phẩm trên web đều tải ảnh trực tiếp từ Amazon S3; kiểm thử đặt hàng + thanh toán thử nghiệm nhận được email hóa đơn HTML thật từ SES trong Gmail. |
-| **Thứ 6** | Chụp đầy đủ ảnh minh chứng thực tế (EC2, S3, SES, Gmail, Atlas, Budgets, giao diện live), vẽ lại sơ đồ kiến trúc cho khớp thực tế 1 EC2 và cập nhật lên trang Hugo Workshop `aws-workshop-phuc`. | Hoàn tất toàn bộ phần triển khai kỹ thuật và kiểm thử E2E. |
+| **Thứ 6** | Chụp đầy đủ ảnh minh chứng thực tế (EC2, S3, SES, Gmail, Atlas, Budgets, giao diện live), vẽ lại sơ đồ kiến trúc khớp 100%, đăng 3 bài blog kỹ thuật, quay video demo E2E và hoàn tất xuất bản trang Hugo Workshop + nộp cổng FCAJ (trước 30/11/2026). | Hoàn tất trọn vẹn dự án, trang Workshop và gói nộp trưởng nhóm đúng hạn. |
 
 ### Nhận xét cá nhân
 
