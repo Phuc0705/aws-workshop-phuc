@@ -35,7 +35,7 @@ Run these checks against the deployed URL and record actual results; do not trea
 
 ## Live End-to-End (E2E) Verification Evidence
 
-All E2E flows were verified live on AWS EC2 (`http://56.10.69.119`): 30/30 product images served from Amazon S3, shopping cart & test payment persisted in MongoDB Atlas, and HTML order confirmation email delivered via Amazon SES:
+All E2E flows were verified live on AWS EC2 (`http://13.215.67.95`): 30/30 product images served from Amazon S3, shopping cart & test payment persisted in MongoDB Atlas, and HTML order confirmation email delivered via Amazon SES:
 
 {{< asset-image src="images/proshop/aws-live-storefront.jpg" alt="ProShop Cloud live storefront on AWS EC2" >}}
 {{< asset-image src="images/proshop/aws-live-cart.png" alt="Live shopping cart on AWS EC2" >}}

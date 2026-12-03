@@ -70,7 +70,7 @@ User requests flow through the **Internet Gateway** into the **Default VPC (`172
 
 - *Weeks 1 – 7*: Complete all 16 **Explore AWS Services** hands-on modules.
 - *Weeks 8 – 9*: Architecture/ERD design, S3 & SES SDK v3 integration, 30-product storefront, GitHub delivery (`Phuc0705/ProShop-v2`).
-- *Week 10*: Live AWS deployment (`http://56.10.69.119`), 30/30 S3 image migration, and E2E verification.
+- *Week 10*: Live AWS deployment (`http://13.215.67.95`), 30/30 S3 image migration, and E2E verification.
 - *Weeks 11 – 12 (Planned)*: Demo video, operational monitoring, capstone defense, and post-grading resource cleanup.
 
 ### 6. Budget Estimation
